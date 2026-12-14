@@ -1,3 +1,11 @@
+## [10.1.0]
+
+#### (Flutter version support: v3.50.1)
+
+- (Breaking Change) Migrated from `package:flutter/material.dart` and `package:flutter/cupertino.dart` to `package:material_ui` and `package:cupertino_ui`. Data classes such as `MaterialTextButtonData.style` now take the `material_ui` / `cupertino_ui` types
+- (Breaking Change) Requires Dart 3.14 and Flutter 3.50
+- Removed the committed `.fvm` folder, whose absolute `flutter_sdk` symlink made `pub get` reject this package as a git dependency, and pinned the Flutter version in `.fvmrc`
+
 ## [10.0.0]
 
 #### (Flutter version support: v3.38.6)

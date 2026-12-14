@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart' show CupertinoThemeData;
-import 'package:flutter/material.dart' show Theme, ThemeData, ThemeMode;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoThemeData;
+import 'package:material_ui/material_ui.dart' show Theme, ThemeData, ThemeMode;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -95,9 +95,9 @@ class _PlatformThemeState extends State<PlatformTheme>
   });
 
   bool get isDark {
-    final platformBrightness = View.of(
-      context,
-    ).platformDispatcher.platformBrightness;
+    final platformBrightness = View.of(context)
+        .platformDispatcher
+        .platformBrightness;
     return themeMode == ThemeMode.system
         ? platformBrightness == Brightness.dark
         : themeMode == ThemeMode.dark;

@@ -9,9 +9,15 @@ import 'package:flutter/widgets.dart';
 
 import 'platform.dart';
 
-typedef PlatformBuilder<T> = T Function(BuildContext context, PlatformTarget platform);
+typedef PlatformBuilder<T> = T Function(
+  BuildContext context,
+  PlatformTarget platform,
+);
 typedef PlatformIndexBuilder<T> = T Function(
-    BuildContext context, PlatformTarget platform, int index);
+  BuildContext context,
+  PlatformTarget platform,
+  int index,
+);
 
 abstract class PlatformWidgetBase<I extends Widget, A extends Widget>
     extends StatelessWidget {
@@ -26,7 +32,8 @@ abstract class PlatformWidgetBase<I extends Widget, A extends Widget>
     }
 
     return throw UnsupportedError(
-        'This platform is not supported: $defaultTargetPlatform');
+      'This platform is not supported: $defaultTargetPlatform',
+    );
   }
 
   I createCupertinoWidget(BuildContext context);

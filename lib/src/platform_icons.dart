@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'platform.dart';
 
@@ -10,8 +10,7 @@ extension PlatformIconsExt on BuildContext {
   IconData platformIcon({
     required IconData material,
     required IconData cupertino,
-  }) =>
-      isMaterial(this) ? material : cupertino;
+  }) => isMaterial(this) ? material : cupertino;
 }
 
 class PlatformIcons {

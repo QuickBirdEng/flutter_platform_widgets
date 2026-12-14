@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A Provider that provides access to the functions of switching platforms.
 ///
@@ -34,8 +34,8 @@ class PlatformProvider extends StatefulWidget {
   final PlatformSettingsData? settings;
 
   static PlatformProviderState? of(BuildContext context) {
-    final _PlatformProviderState? state =
-        context.findAncestorStateOfType<_PlatformProviderState>();
+    final _PlatformProviderState? state = context
+        .findAncestorStateOfType<_PlatformProviderState>();
 
     return state?.state;
   }
@@ -89,9 +89,7 @@ class _PlatformProviderState extends State<PlatformProvider> {
 
     return Theme(
       data: Theme.of(context).copyWith(platform: platform),
-      child: Builder(
-        builder: (context) => widget.builder(context),
-      ),
+      child: Builder(builder: (context) => widget.builder(context)),
     );
   }
 }
@@ -168,10 +166,7 @@ class PlatformSettingsData {
   });
 }
 
-enum PlatformStyle {
-  Material,
-  Cupertino,
-}
+enum PlatformStyle { Material, Cupertino }
 
 class PlatformStyleData {
   final PlatformStyle android;

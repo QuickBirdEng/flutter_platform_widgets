@@ -1,18 +1,20 @@
 name: flutter_platform_widgets
 description: Simplifying the use of both Material and Cupertino widgets with a single widget
-version: 10.0.0
+version: 10.1.0
 homepage: https://github.com/stryder-dev/flutter_platform_widgets
 documentation: https://github.com/stryder-dev/flutter_platform_widgets/wiki
 
 environment:
-  sdk: ">=3.8.0-0 <4.0.0"
-  flutter: ">=3.38.0"
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
+  cupertino_ui: ^1.1.8
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

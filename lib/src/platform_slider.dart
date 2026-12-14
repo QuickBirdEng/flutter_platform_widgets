@@ -4,8 +4,9 @@
  * See LICENSE for distribution and usage details.
  */
 
-import 'package:flutter/cupertino.dart' show CupertinoColors, CupertinoSlider;
-import 'package:flutter/material.dart'
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoColors, CupertinoSlider;
+import 'package:material_ui/material_ui.dart'
     show SemanticFormatterCallback, Slider, SliderInteraction;
 import 'package:flutter/widgets.dart';
 
@@ -121,8 +122,8 @@ class PlatformSlider extends PlatformWidgetBase<CupertinoSlider, Slider> {
     this.thumbColor,
     this.material,
     this.cupertino,
-  })  : assert(divisions == null || divisions > 0),
-        assert(value >= min && value <= max);
+  }) : assert(divisions == null || divisions > 0),
+       assert(value >= min && value <= max);
 
   @override
   Slider createMaterialWidget(BuildContext context) {

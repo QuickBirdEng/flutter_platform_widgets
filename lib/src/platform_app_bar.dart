@@ -4,8 +4,8 @@
  * See LICENSE for distribution and usage details.
  */
 
-import 'package:flutter/cupertino.dart' show CupertinoNavigationBar;
-import 'package:flutter/material.dart' show AppBar, Brightness;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoNavigationBar;
+import 'package:material_ui/material_ui.dart' show AppBar, Brightness;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -343,9 +343,9 @@ class PlatformAppBar
     }
 
     final useMediaQueryWrapper =
-        PlatformProvider.of(
-          context,
-        )?.settings.wrapCupertinoAppBarMiddleWithMediaQuery ??
+        PlatformProvider.of(context)
+            ?.settings
+            .wrapCupertinoAppBarMiddleWithMediaQuery ??
         true;
 
     if (!useMediaQueryWrapper) {

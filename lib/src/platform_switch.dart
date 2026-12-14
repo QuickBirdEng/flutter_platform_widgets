@@ -4,9 +4,10 @@
  * See LICENSE for distribution and usage details.
  */
 
-import 'package:flutter/cupertino.dart' show CupertinoSwitch;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSwitch;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' show MaterialTapTargetSize, Switch;
+import 'package:material_ui/material_ui.dart'
+    show MaterialTapTargetSize, Switch;
 import 'package:flutter/widgets.dart';
 
 import 'platform.dart';

@@ -4,10 +4,11 @@
  * See LICENSE for distribution and usage details.
  */
 
-import 'package:flutter/cupertino.dart' show CupertinoListTile;
-import 'package:flutter/material.dart'
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoListTile;
+import 'package:material_ui/material_ui.dart'
     show ListTile, ListTileStyle, ListTileTitleAlignment, VisualDensity;
 import 'package:flutter/widgets.dart';
+
 import 'platform.dart';
 import 'widget_base.dart';
 

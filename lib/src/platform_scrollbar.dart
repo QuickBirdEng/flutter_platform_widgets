@@ -4,8 +4,8 @@
  * See LICENSE for distribution and usage details.
  */
 
-import 'package:flutter/cupertino.dart' show CupertinoScrollbar;
-import 'package:flutter/material.dart' show Scrollbar;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoScrollbar;
+import 'package:material_ui/material_ui.dart' show Scrollbar;
 import 'package:flutter/widgets.dart';
 
 import 'platform.dart';
@@ -72,9 +72,11 @@ class CupertinoScrollbarData extends _BaseData {
     this.thicknessWhileDragging,
     this.radiusWhileDragging,
     this.mainAxisMargin,
-  })  : assert(thickness != null && thickness < double.infinity),
-        assert(thicknessWhileDragging != null &&
-            thicknessWhileDragging < double.infinity);
+  }) : assert(thickness != null && thickness < double.infinity),
+       assert(
+         thicknessWhileDragging != null &&
+             thicknessWhileDragging < double.infinity,
+       );
   final double? thicknessWhileDragging;
   final Radius? radiusWhileDragging;
   final double? mainAxisMargin;
@@ -150,9 +152,11 @@ class PlatformScrollbar
       scrollbarOrientation: data?.scrollbarOrientation ?? scrollbarOrientation,
 
       //Cupertino only
-      thicknessWhileDragging: data?.thicknessWhileDragging ??
+      thicknessWhileDragging:
+          data?.thicknessWhileDragging ??
           CupertinoScrollbar.defaultThicknessWhileDragging,
-      radiusWhileDragging: data?.radiusWhileDragging ??
+      radiusWhileDragging:
+          data?.radiusWhileDragging ??
           CupertinoScrollbar.defaultRadiusWhileDragging,
       mainAxisMargin: data?.mainAxisMargin ?? _kScrollbarMainAxisMargin,
     );

@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart'
+import 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoDatePicker,
         CupertinoDatePickerMode,
         DatePickerDateOrder,
         SelectionOverlayBuilder;
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show
         Theme,
         showDatePicker,
@@ -37,11 +37,10 @@ class DatePickerContentData {
   });
 }
 
-typedef DatePickerContentBuilder =
-    Widget Function(
-      DatePickerContentData data,
-      CupertinoDatePickerData? cupertinoData,
-    );
+typedef DatePickerContentBuilder = Widget Function(
+  DatePickerContentData data,
+  CupertinoDatePickerData? cupertinoData,
+);
 
 abstract class _BaseData {
   final DateTime? initialDate;

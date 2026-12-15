@@ -6,7 +6,7 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/cupertino.dart'
+import 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoPageScaffold,
         CupertinoTabBar,
@@ -14,7 +14,7 @@ import 'package:flutter/cupertino.dart'
         CupertinoTabScaffold,
         ObstructingPreferredSizeWidget;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show
         DrawerCallback,
         FloatingActionButtonAnimator,
@@ -316,7 +316,7 @@ class PlatformScaffold extends PlatformWidgetBase<Widget, Scaffold> {
 
         return ModalBarrier(
           dismissible: false,
-          color: Colors.black.withOpacity(opacity),
+          color: Colors.black.withValues(alpha: opacity),
         );
       },
     );

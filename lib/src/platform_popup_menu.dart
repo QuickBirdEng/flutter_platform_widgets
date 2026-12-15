@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart'
+import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoActionSheet, CupertinoActionSheetAction;
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show
         ButtonStyle,
         PopupMenuButton,
@@ -26,22 +26,14 @@ class PopupMenuOption {
   final PlatformBuilder<CupertinoPopupMenuOptionData>? cupertino;
   final PlatformBuilder<MaterialPopupMenuOptionData>? material;
 
-  PopupMenuOption({
-    this.label,
-    this.onTap,
-    this.cupertino,
-    this.material,
-  });
+  PopupMenuOption({this.label, this.onTap, this.cupertino, this.material});
 }
 
 abstract class _BaseData {
   final Key? key;
   final Widget? child;
 
-  _BaseData({
-    this.key,
-    this.child,
-  });
+  _BaseData({this.key, this.child});
 }
 
 class MaterialPopupMenuOptionData extends _BaseData {
@@ -235,24 +227,24 @@ class PlatformPopupMenu extends StatelessWidget {
       message: data?.message,
       actionScrollController: data?.actionScrollController,
       messageScrollController: data?.messageScrollController,
-      actions: data?.actions ??
-          options.map(
-            (option) {
-              final data = option.cupertino?.call(context, platform(context));
-              return CupertinoActionSheetAction(
-                key: data?.key,
-                isDefaultAction: data?.isDefaultAction ?? false,
-                isDestructiveAction: data?.isDestructiveAction ?? false,
-                child: data?.child ?? Text(option.label ?? ''),
-                onPressed: data?.onPressed ??
-                    () {
-                      Navigator.pop(context);
-                      option.onTap?.call(option);
-                    },
-                mouseCursor: data?.mouseCursor,
-              );
-            },
-          ).toList(),
+      actions:
+          data?.actions ??
+          options.map((option) {
+            final data = option.cupertino?.call(context, platform(context));
+            return CupertinoActionSheetAction(
+              key: data?.key,
+              isDefaultAction: data?.isDefaultAction ?? false,
+              isDestructiveAction: data?.isDestructiveAction ?? false,
+              child: data?.child ?? Text(option.label ?? ''),
+              onPressed:
+                  data?.onPressed ??
+                  () {
+                    Navigator.pop(context);
+                    option.onTap?.call(option);
+                  },
+              mouseCursor: data?.mouseCursor,
+            );
+          }).toList(),
       cancelButton: cancelData == null
           ? null
           : CupertinoActionSheetAction(
@@ -274,23 +266,26 @@ class PlatformPopupMenu extends StatelessWidget {
         option.onTap?.call(option);
       },
       icon: data?.icon ?? icon,
-      itemBuilder: data?.itemBuilder ??
+      itemBuilder:
+          data?.itemBuilder ??
           (context) {
             final items = <PopupMenuEntry<PopupMenuOption>>[];
             for (final option in options) {
               final data = option.material?.call(context, platform(context));
-              items.add(PopupMenuItem<PopupMenuOption>(
-                value: option,
-                child: data?.child ?? Text(option.label ?? ''),
-                enabled: data?.enabled ?? true,
-                height: data?.height ?? kMinInteractiveDimension,
-                key: data?.key,
-                mouseCursor: data?.mouseCursor,
-                onTap: data?.onTap,
-                padding: data?.padding,
-                textStyle: data?.textStyle,
-                labelTextStyle: data?.labelTextStyle,
-              ));
+              items.add(
+                PopupMenuItem<PopupMenuOption>(
+                  value: option,
+                  child: data?.child ?? Text(option.label ?? ''),
+                  enabled: data?.enabled ?? true,
+                  height: data?.height ?? kMinInteractiveDimension,
+                  key: data?.key,
+                  mouseCursor: data?.mouseCursor,
+                  onTap: data?.onTap,
+                  padding: data?.padding,
+                  textStyle: data?.textStyle,
+                  labelTextStyle: data?.labelTextStyle,
+                ),
+              );
               if (data?.withDivider ?? false) {
                 items.add(
                   PopupMenuDivider(
